@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Information Age Gazette</title>
+    <style>
+        /* Vintage Newspaper Styling */
+        body {
+            background-color: #fcf8f2;
+            color: #1c1a17;
+            font-family: "Georgia", "Times New Roman", serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .newspaper-container {
+            max-width: 1000px;
+            width: 100%;
+            border: 1px solid #332e27;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            background-color: #faf5ed;
+        }
+
+        /* Header / Masthead */
+        header {
+            text-align: center;
+            border-bottom: 5px double #1c1a17;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-family: "Times New Roman", serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .newspaper-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #1c1a17;
+            border-bottom: 1px solid #1c1a17;
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Navigation Bar (Sections) */
+        nav {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid #1c1a17;
+            padding: 10px 0;
+            margin-bottom: 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            font-family: "Georgia", serif;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 5px 10px;
+            color: #555;
+            transition: all 0.2s ease;
+        }
+
+        nav button:hover, nav button.active {
+            color: #1c1a17;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Main Content Pages */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Newspaper Columns & Typography */
+        .headline {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Strict 2-column layout */
+            gap: 30px;
+            text-align: justify;
+            text-justify: inter-word;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .columns p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-indent: 20px;
+        }
+
+        .columns p::first-letter {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Responsive adjust */
+        @media (max-width: 768px) {
+            .columns {
+                grid-template-columns: 1fr; /* Fallback to 1 column on small screens */
+                gap: 15px;
+            }
+            header h1 { font-size: 2.2rem; }
+            .headline { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="newspaper-container">
+    <header>
+        <h1>The Information Age Gazette</h1>
+        <p class="subtitle">Tracing Specific Issues in Science, Technology, and Society</p>
+        <div class="newspaper-meta">
+            <span>Module 3: Section 1</span>
+            <span>Special Historical Edition</span>
+            <span>Est. 2026</span>
+        </div>
+    </header>
+
+    <nav id="nav-bar">
+        <button onclick="switchPage('intro')" id="btn-intro" class="active">Introduction</button>
+        <button onclick="switchPage('gutenberg')" id="btn-gutenberg">The Printing Press</button>
+        <button onclick="switchPage('computing')" id="btn-computing">The Codebreakers</button>
+        <button onclick="switchPage('modern')" id="btn-modern">The Digital Era</button>
+    </nav>
+
+    <section id="intro" class="page-section active">
+        <h2 class="headline">The Dawn of the Digital Era</h2>
+        <div class="columns">
+            <div class="col">
+                <p>The Information Age, often referred to as the Digital Age, is a period in human history marked by the widespread use of information and communication technologies to create, process, store, and share information. Emerging during the latter half of the twentieth century, this era followed the Industrial Age and introduced a fundamental shift from economies centered on manufacturing and physical labor to those driven by knowledge, innovation, and digital connectivity. The development of computers, telecommunications systems, and the internet revolutionized the way people access information, communicate with one another, and participate in society.</p>
+                <p>One of the defining characteristics of the Information Age is the unprecedented speed at which information can be transmitted across the globe. Through digital networks, individuals, organizations, and governments can exchange ideas and data almost instantaneously, overcoming geographical barriers that once limited communication. As a result, information has become one of the most valuable resources in modern society, influencing decision-making, education, healthcare, business, governance, and scientific research.</p>
+            </div>
+            <div class="col">
+                <p>The rise of digital technologies has transformed nearly every aspect of daily life. Educational institutions now utilize online learning platforms and digital resources to expand access to knowledge. Businesses rely on information systems, data analytics, and electronic commerce to improve efficiency and reach global markets. In healthcare, digital records, telemedicine, and advanced medical technologies have enhanced patient care and the delivery of health services. Social interactions have also evolved through social media platforms and communication applications that enable people to connect and collaborate regardless of distance.</p>
+                <p>Despite its many benefits, the Information Age also presents significant challenges. Concerns regarding privacy, cybersecurity, misinformation, digital inequality, and the ethical use of technology have become increasingly important as societies grow more dependent on digital systems. These issues highlight the need for responsible use of information and the development of digital literacy skills that allow individuals to evaluate, manage, and utilize information effectively.</p>
+                <p>As technology continues to advance, the Information Age remains a powerful force shaping the modern world. Its influence extends beyond technological innovation, affecting economic development, cultural exchange, social relationships, and global communication. Understanding the Information Age is essential for recognizing how information and technology continue to transform human life and create new opportunities and responsibilities in an increasingly interconnected world.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gutenberg" class="page-section">
+        <h2 class="headline">The Gutenberg Revolution &amp; Mass Media</h2>
+        <div class="columns">
+            <div class="col">
+                <p>German goldsmith, Johannes Gutenberg, invented the printing press around 1440. This invention was a result of finding a way to improve the manual, tedious, and slow printing methods. A printing press is a device that applies pressure to an inked surface lying on a print medium, such as cloth or paper, to transfer ink.</p>
+                <p>Gutenberg's hand mould printing press led to the creation of metal movable type. Later, the two inventions were combined to make printing methods faster and they drastically reduced the costs of printing documents.</p>
+            </div>
+            <div class="col">
+                <p>The beginnings of mass communication can be traced back to the invention of the printing press. The development of a fast and easy way of disseminating information in print permanently reformed the structure of society.</p>
+                <p>Political and religious authorities who took pride in being learned were threatened by the sudden rise of literacy among people. With the rise of the printing press, the printing revolution occurred which illustrated the tremendous social change brought by the wide circulation of information. The printing press made the mass production of books possible which made books accessible not only to the upper class.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="computing" class="page-section">
+        <h2 class="headline">Calculations In War: The Birth of the Computer</h2>
+        <div class="columns">
+            <div class="col">
+                <p>As years progressed, calculations became involved in communication due to the rapid developments in the trade sector. Back then, people who compiled actuarial tables and did engineering calculations served as "computers".</p>
+                <p>During World War II, the Allies were challenged with a serious shortage of human computers for military calculations. When soldiers left for war, the shortage got worse, so the United States addressed the problem by creating the Harvard Mark 1, a general purpose electromechanical computer that was 50 feet long and capable of doing calculations in seconds that usually took people hours.</p>
+                <p>At the same time, Britain needed mathematicians to crack the German Navy's Enigma code. The Enigma was an enciphering machine that the German armed forces used to securely send messages. Alan Turing, an English mathematician, was hired in 1936 by the British top-secret Government Code and Cipher School at Bletchley Park to break the Enigma code.</p>
+            </div>
+            <div class="col">
+                <p>His code-breaking methods became an industrial process having 12,000 people working 24/7. To counteract this, the Nazis made the Enigma more complicated having approximately 10<sup>114</sup> possible permutations of every encrypted message. Turing, working on the side of the Allies, invented Bombe, an electromechanical machine that enabled the British to decipher encrypted messages of the German Enigma machine. This contribution of Turing along with other cryptologists shortened the war by two years.</p>
+                <p>In his paper On Computable Numbers, with an Application to the Entscheidungsproblem, first published in 1937, Turing presented a theoretical machine called the Turing machine that can solve any problem from simple instructions encoded on a paper tape. He also demonstrated the simulation of the Turing machine to construct a single Universal Machine. This became the foundation of computer science and the invention of a machine later called a computer, that can solve any problem by performing any task from a written program.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="modern" class="page-section">
+        <h2 class="headline">From 'Electronic Brains' to Social Media</h2>
+        <div class="columns">
+            <div class="col">
+                <p>In the 1970s, the generation who witnessed the dawn of the computer age was described as the generation with "electronic brains". The people of this generation were the first to be introduced to personal computers (PCs). Back then, the Homebrew Computer Club, an early computer hobbyist group, gathered regularly to trade parts of computer hardware and talked about how to make computers more accessible to everyone.</p>
+                <p>Many members of the club ended up being high-profile entrepreneurs, including the founders of Apple Inc. In 1976 Steve Wozniak, co-founder of Apple Inc., developed the computer that made him famous: the Apple I. Wozniak designed the operating system, hardware, and circuit board of the computer all by himself. Steve Jobs, Wozniak's friend, suggested to sell the Apple I as a fully assembled printed circuit board. This jumpstarted their career as founders of Apple Inc.</p>
+            </div>
+            <div class="col">
+                <p>From 1973 onward, social media platforms were introduced from variations of multi-user chat rooms; instant-messaging applications (e.g., AOL, Yahoo messenger, MSN messenger, Windows messenger); bulletin-board forum systems, game-based social networking sites (e.g., Facebook, Friendster, Myspace) and business-oriented social networking websites (e.g., Xing).</p>
+                <p>Services quickly expanded into messaging, video and voice calling services (e.g., Viber, Skype); blogging platform, image and video hosting websites (e.g., Flicker); discovery and dating-oriented websites (e.g., Tagged, Tinder); video sharing services (e.g., YouTube); real-time social media feed aggregator (e.g., FriendFeed); live-streaming (e.g., Justin.tv, Twitch.tv); photo-video sharing websites (e.g., Pinterest, Instagram, Snapchat, Keek, Vine); and question-and-answer platforms (e.g., Quora).</p>
+                <p>To date, these social media platforms enable information exchange at its most efficient level. The information age, which progressed from the invention of the printing press to the development of numerous social media platforms, has immensely influenced the lives of the people.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function switchPage(pageId) {
+        // Hide all pages
+        const pages = document.querySelectorAll('.page-section');
+        pages.forEach(page => page.classList.remove('active'));
+
+        // Remove active class from all nav buttons
+        const buttons = document.querySelectorAll('#nav-bar button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected page
+        document.getElementById(pageId).classList.add('active');
+
+        // Set active button style
+        document.getElementById('btn-' + pageId).classList.add('active');
+        
+        // Scroll back smoothly to top of the paper
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+</script>
+
+</body>
+</html>
